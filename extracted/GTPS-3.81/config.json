@@ -1,0 +1,10 @@
+{
+  "ip": "172.18.3.14",
+  "http_port": 80,
+  "port": 17091,
+  "cdn": "0098/CDNContent64/cache/",
+  "static": "ubistatic-a.akamaihd.net",
+  "type": 1,
+  "meta": "localhost",
+  "maint": ""
+}
