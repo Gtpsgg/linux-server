@@ -14,7 +14,7 @@ jobs:
 
       - name: Extract ZIP
         run: |
-          ZIP_FILE="prabowosubianto.zip"
+          ZIP_FILE="source.zip"
 
           if [ ! -f "$ZIP_FILE" ]; then
             echo "File prabowosubianto.zip tidak ditemukan!"
