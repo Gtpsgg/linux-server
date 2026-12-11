@@ -1,5 +1,5 @@
 
-name: Extract Prabowo Subianto ZIP
+name: Extract Source ZIP
 
 on:
   workflow_dispatch:
@@ -12,12 +12,12 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Extract ZIP
+      - name: Extract Source
         run: |
           ZIP_FILE="source.zip"
 
           if [ ! -f "$ZIP_FILE" ]; then
-            echo "File prabowosubianto.zip tidak ditemukan!"
+            echo "ERROR: source.zip tidak ditemukan!"
             exit 1
           fi
 
@@ -25,12 +25,12 @@ jobs:
 
           unzip -o "$ZIP_FILE" -d extracted
 
-          echo "Extract berhasil!"
+          echo "Source berhasil diekstrak!"
 
       - name: Upload Extracted Files
         uses: actions/upload-artifact@v4
         with:
-          name: prabowosubianto-extracted
+          name: source-extracted
           path: extracted/
           if-no-files-found: error
           retention-days: 7
