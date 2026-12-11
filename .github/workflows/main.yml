@@ -4,33 +4,32 @@ name: Extract Source ZIP
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   extract:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Extract Source
+      - name: Extract ZIP
         run: |
-          ZIP_FILE="source.zip"
-
-          if [ ! -f "$ZIP_FILE" ]; then
-            echo "ERROR: source.zip tidak ditemukan!"
-            exit 1
-          fi
-
           mkdir -p extracted
+          unzip -o source.zip -d extracted
 
-          unzip -o "$ZIP_FILE" -d extracted
+      - name: Commit Extracted Files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          echo "Source berhasil diekstrak!"
+          git add extracted/
 
-      - name: Upload Extracted Files
-        uses: actions/upload-artifact@v4
-        with:
-          name: source-extracted
-          path: extracted/
-          if-no-files-found: error
-          retention-days: 7
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan file."
+          else
+            git commit -m "Extract source.zip"
+            git push
+          fi
