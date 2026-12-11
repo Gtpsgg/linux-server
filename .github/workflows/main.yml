@@ -1,5 +1,5 @@
 
-name: Extract GTPS 3.81
+name: Extract Prabowo Subianto ZIP
 
 on:
   workflow_dispatch:
@@ -9,33 +9,28 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Install Unzip
-        run: sudo apt-get update && sudo apt-get install -y unzip
-
-      - name: Find and Extract ZIP
+      - name: Extract ZIP
         run: |
-          ZIP_FILE=$(find . -type f -iname "GTPS-3.81.zip" | head -n 1)
+          ZIP_FILE="prabowosubianto.zip"
 
-          if [ -z "$ZIP_FILE" ]; then
-            echo "ERROR: GTPS-3.81.zip tidak ditemukan!"
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "File prabowosubianto.zip tidak ditemukan!"
             exit 1
           fi
-
-          echo "File ditemukan: $ZIP_FILE"
 
           mkdir -p extracted
 
           unzip -o "$ZIP_FILE" -d extracted
 
-          echo "Berhasil extract!"
+          echo "Extract berhasil!"
 
-      - name: Upload Result
+      - name: Upload Extracted Files
         uses: actions/upload-artifact@v4
         with:
-          name: GTPS-3.81-Extracted
+          name: prabowosubianto-extracted
           path: extracted/
           if-no-files-found: error
           retention-days: 7
