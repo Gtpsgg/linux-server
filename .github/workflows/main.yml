@@ -1,0 +1,31 @@
+
+name: Extract GTPS 3.81 ZIP
+
+on:
+  workflow_dispatch:
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          if [ -f "GTPS-3.81.zip" ]; then
+            unzip -o "GTPS-3.81.zip" -d "GTPS-3.81"
+            echo "ZIP berhasil diekstrak!"
+          else
+            echo "File GTPS-3.81.zip tidak ditemukan!"
+            exit 1
+          fi
+
+      - name: Upload Extracted Files
+        uses: actions/upload-artifact@v4
+        with:
+          name: GTPS-3.81-Extracted
+          path: GTPS-3.81/
+          if-no-files-found: error
+          retention-days: 7
